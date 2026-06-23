@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surabaya Resto 🌿 — Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-deep: #1B5E3B;
+      --green-mid: #2E7D52;
+      --green-light: #4CAF77;
+      --green-pale: #E8F5EE;
+      --yellow-gold: #F5C842;
+      --yellow-warm: #FFD95A;
+      --yellow-pale: #FFFBEA;
+      --brown-text: #2C1A0E;
+      --white: #FFFFFF;
+      --gray-soft: #F7F7F7;
+      --shadow: 0 4px 20px rgba(27,94,59,0.12);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--green-pale);
+      color: var(--brown-text);
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+      padding: 20px 20px 70px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: rgba(245,200,66,0.15);
+      border-radius: 50%;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -30px;
+      width: 220px; height: 220px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative; z-index: 1;
+    }
+    .logo-box {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .logo-icon {
+      width: 52px; height: 52px;
+      background: var(--yellow-gold);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 12px rgba(245,200,66,0.4);
+    }
+    .logo-text h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+    .logo-text p {
+      font-size: 11px;
+      color: var(--yellow-gold);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .lang-badge {
+      background: rgba(255,255,255,0.15);
+      color: var(--yellow-warm);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+    .header-subtitle {
+      position: relative; z-index: 1;
+      margin-top: 16px;
+      color: rgba(255,255,255,0.8);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .header-subtitle span {
+      display: block;
+      font-size: 11px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 2px;
+      font-family: 'Nunito', sans-serif;
+      font-style: italic;
+    }
+
+    /* ─── TABLE INPUT CARD ─── */
+    .table-card {
+      margin: -40px 16px 0;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      position: relative; z-index: 10;
+      display: flex; gap: 12px; align-items: center;
+    }
+    .table-card input {
+      flex: 1;
+      border: 2px solid var(--green-pale);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border 0.2s;
+      background: var(--gray-soft);
+    }
+    .table-card input:focus { border-color: var(--green-light); background: white; }
+    .table-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-mid);
+      white-space: nowrap;
+    }
+
+    /* ─── SEARCH BAR ─── */
+    .search-wrap {
+      padding: 16px 16px 0;
+    }
+    .search-box {
+      background: white;
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .search-box input {
+      flex: 1; border: none; outline: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px; font-weight: 600;
+      color: var(--brown-text);
+      background: transparent;
+    }
+    .search-icon { font-size: 18px; }
+
+    /* ─── CATEGORY TABS ─── */
+    .categories {
+      display: flex;
+      gap: 10px;
+      padding: 16px 16px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      border-radius: 30px;
+      border: 2px solid transparent;
+      background: white;
+      font-family: 'Baloo 2', cursive;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      color: var(--green-deep);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--green-deep);
+      color: white;
+      border-color: var(--green-deep);
+    }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      padding: 20px 16px 8px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-deep);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ─── MENU GRID ─── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 0 16px 140px;
+    }
+    .menu-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(27,94,59,0.09);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .menu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(27,94,59,0.16); }
+    .menu-img {
+      width: 100%; height: 130px;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--green-pale), var(--yellow-pale));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      position: relative;
+    }
+    .menu-img img { width: 100%; height: 100%; object-fit: cover; }
+    .menu-badge {
+      position: absolute; top: 8px; right: 8px;
+      background: var(--yellow-gold);
+      color: var(--green-deep);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+    .menu-info {
+      padding: 12px;
+    }
+    .menu-name {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--brown-text);
+      line-height: 1.3;
+    }
+    .menu-name-ar {
+      font-size: 11px;
+      color: var(--green-mid);
+      font-weight: 600;
+      margin-top: 2px;
+      direction: rtl;
+    }
+    .menu-desc {
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .menu-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 10px;
+    }
+    .menu-price {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--green-deep);
+    }
+    .add-btn {
+      width: 30px; height: 30px;
+      background: var(--green-deep);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.1s;
+      line-height: 1;
+    }
+    .add-btn:hover { background: var(--green-light); }
+    .add-btn:active { transform: scale(0.9); }
+    .qty-ctrl {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .qty-ctrl button {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--green-light);
+      background: white;
+      color: var(--green-deep);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .qty-ctrl button:hover { background: var(--green-deep); color: white; border-color: var(--green-deep); }
+    .qty-num {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 15px;
+      min-width: 18px;
+      text-align: center;
+      color: var(--green-deep);
+    }
+
+    /* ─── CART BAR ─── */
+    .cart-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px;
+      z-index: 100;
+      background: linear-gradient(to top, white 70%, transparent);
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .cart-bar.visible { transform: translateY(0); }
+    .cart-btn {
+      background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      color: white;
+      border: none;
+      border-radius: 18px;
+      padding: 16px 24px;
+      width: 100%;
+      font-family: 'Baloo 2', cursive;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 24px rgba(27,94,59,0.35);
+      transition: transform 0.2s;
+    }
+    .cart-btn:hover { transform: scale(1.02); }
+    .cart-badge {
+      background: var(--yellow-gold);
+      color: var(--green-deep);
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .cart-info { display: flex; align-items: center; gap: 10px; }
+    .cart-icon-wrap { font-size: 20px; }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 28px 28px 0 0;
+      padding: 24px 20px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .modal-handle {
+      width: 40px; height: 4px;
+      background: #E0E0E0;
+      border-radius: 10px;
+      margin: 0 auto 20px;
+    }
+    .modal-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green-deep);
+      margin-bottom: 4px;
+    }
+    .modal-subtitle {
+      font-size: 12px; color: #999;
+      margin-bottom: 18px;
+    }
+    .cart-item-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--green-pale);
+    }
+    .cart-item-emoji { font-size: 28px; min-width: 36px; text-align: center; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700; font-size: 14px;
+      color: var(--brown-text);
+    }
+    .cart-item-price {
+      font-size: 12px;
+      color: var(--green-mid);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .cart-item-qty {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cart-item-qty button {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--green-light);
+      background: white;
+      font-size: 16px; font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green-deep);
+    }
+    .cart-total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0 8px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 16px; font-weight: 800;
+      color: var(--green-deep);
+    }
+    .note-input {
+      width: 100%;
+      border: 2px solid var(--green-pale);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      resize: none;
+      outline: none;
+      background: var(--gray-soft);
+      margin-bottom: 16px;
+    }
+    .note-input:focus { border-color: var(--green-light); background: white; }
+    .order-btn {
+      background: linear-gradient(135deg, var(--yellow-gold), #f0b800);
+      color: var(--green-deep);
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      width: 100%;
+      font-family: 'Baloo 2', cursive;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(245,200,66,0.4);
+      transition: transform 0.2s;
+    }
+    .order-btn:hover { transform: scale(1.02); }
+
+    /* ─── RECEIPT MODAL ─── */
+    .receipt-modal {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .receipt-modal.open { display: flex; }
+    .receipt-box {
+      background: white;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 360px;
+      overflow: hidden;
+      animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .receipt-header {
+      background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      padding: 24px 20px 20px;
+      text-align: center;
+      color: white;
+    }
+    .receipt-logo { font-size: 36px; margin-bottom: 6px; }
+    .receipt-resto-name {
+      font-family: 'Baloo 2', cursive;
+      font-size: 20px; font-weight: 800;
+    }
+    .receipt-address { font-size: 11px; opacity: 0.75; margin-top: 4px; }
+    .receipt-body { padding: 20px; }
+    .receipt-order-num {
+      text-align: center;
+      background: var(--green-pale);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 16px;
+    }
+    .receipt-order-num span:first-child {
+      display: block;
+      font-size: 11px; color: #888; font-weight: 700; letter-spacing: 1px;
+    }
+    .receipt-order-num span:last-child {
+      font-family: 'Baloo 2', cursive;
+      font-size: 24px; font-weight: 800;
+      color: var(--green-deep);
+    }
+    .receipt-divider {
+      border: none;
+      border-top: 2px dashed var(--green-pale);
+      margin: 12px 0;
+    }
+    .receipt-row {
+      display: flex; justify-content: space-between;
+      font-size: 13px; padding: 4px 0;
+      color: var(--brown-text);
+    }
+    .receipt-row.total {
+      font-family: 'Baloo 2', cursive;
+      font-size: 16px; font-weight: 800;
+      color: var(--green-deep);
+      border-top: 2px solid var(--green-pale);
+      padding-top: 10px;
+      margin-top: 6px;
+    }
+    .receipt-qr {
+      margin: 16px auto 0;
+      width: 80px; height: 80px;
+      background: var(--gray-soft);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px;
+    }
+    .receipt-thank {
+      text-align: center;
+      font-family: 'Baloo 2', cursive;
+      font-size: 13px; color: var(--green-mid);
+      margin-top: 12px; font-weight: 700;
+    }
+    .receipt-sign {
+      border-top: 2px dashed var(--green-pale);
+      margin-top: 14px;
+      padding-top: 12px;
+      text-align: center;
+      font-size: 11px; color: #aaa;
+    }
+    .receipt-sign strong { display: block; color: #555; margin-top: 4px; }
+    .receipt-actions {
+      display: flex; gap: 10px;
+      padding: 0 20px 20px;
+    }
+    .receipt-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      font-family: 'Baloo 2', cursive;
+      font-size: 14px; font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .receipt-actions button:hover { transform: scale(1.03); }
+    .btn-print {
+      background: var(--green-deep);
+      color: white;
+      box-shadow: 0 4px 12px rgba(27,94,59,0.3);
+    }
+    .btn-close-receipt {
+      background: var(--green-pale);
+      color: var(--green-deep);
+    }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed;
+      top: 20px; left: 50%; transform: translateX(-50%) translateY(-80px);
+      background: var(--green-deep);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 14px; font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ─── EMPTY STATE ─── */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #bbb;
+      font-family: 'Baloo 2', cursive;
+    }
+    .empty-state span { font-size: 48px; display: block; margin-bottom: 10px; }
+
+    @media print {
+      body > *:not(.receipt-modal) { display: none !important; }
+      .receipt-modal { display: flex !important; position: static; background: none; padding: 0; }
+      .receipt-actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Ditambah ke keranjang!</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="logo-box">
+      <div class="logo-icon">🌿</div>
+      <div class="logo-text">
+        <h1>Surabaya Resto</h1>
+        <p>مطعم سورابايا • MESIR</p>
+      </div>
+    </div>
+    <div class="lang-badge">ID | عربي</div>
+  </div>
+  <div class="header-subtitle">
+    Pesan di sini, langsung masak! 🍽️
+    <span>اطلب هنا، يُطبخ فوراً!</span>
+  </div>
+</header>
+
+<!-- TABLE CARD -->
+<div class="table-card">
+  <div class="table-label">🪑 Meja / الطاولة</div>
+  <input type="text" id="tableInput" placeholder="Nama / Nomor meja..." />
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Cari menu... / ابحث عن الطعام" oninput="filterMenu()" />
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories" id="catTabs"></div>
+
+<!-- SECTION TITLE -->
+<div class="section-title" id="sectionTitle">🍛 Semua Menu</div>
+
+<!-- MENU GRID -->
+<div class="menu-grid" id="menuGrid"></div>
+
+<!-- CART BAR -->
+<div class="cart-bar" id="cartBar">
+  <button class="cart-btn" onclick="openCart()">
+    <div class="cart-info">
+      <span class="cart-icon-wrap">🛒</span>
+      <span id="cartLabel">Lihat Pesanan</span>
+    </div>
+    <span class="cart-badge" id="cartBadge">Rp 0</span>
+  </button>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal" onclick="closeCart(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🛒 Pesanan Kamu / طلبك</div>
+    <div class="modal-subtitle" id="cartCustomer">Meja: —</div>
+    <div id="cartItems"></div>
+    <div class="cart-total-row">
+      <span>Total / الإجمالي</span>
+      <span id="cartTotal">Rp 0</span>
+    </div>
+    <textarea class="note-input" id="orderNote" rows="2" placeholder="Catatan pesanan... / ملاحظات الطلب..."></textarea>
+    <button class="order-btn" onclick="submitOrder()">✨ Kirim Pesanan / إرسال الطلب</button>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="receipt-modal" id="receiptModal">
+  <div class="receipt-box">
+    <div class="receipt-header">
+      <div class="receipt-logo">🌿</div>
+      <div class="receipt-resto-name">Surabaya Resto</div>
+      <div class="receipt-address">Cairo, Egypt • مطعم سورابايا القاهرة</div>
+    </div>
+    <div class="receipt-body" id="receiptBody"></div>
+    <div class="receipt-actions">
+      <button class="btn-print" onclick="printReceipt()">🖨️ Cetak / طباعة</button>
+      <button class="btn-close-receipt" onclick="closeReceipt()">✅ Selesai</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA MENU ───
+const menuData = [
+  { id:1, name:'Nasi Goreng Spesial', nameAr:'أرز مقلي خاص', cat:'Nasi', emoji:'🍳', price:45000, desc:'Nasi goreng dengan telur, ayam, sayur & kerupuk', badge:'Favorit' },
+  { id:2, name:'Soto Ayam Surabaya', nameAr:'حساء الدجاج سورابايا', cat:'Soto', emoji:'🍲', price:38000, desc:'Kuah bening kunyit, suwiran ayam, mie & koya', badge:'Khas' },
+  { id:3, name:'Rendang Sapi', nameAr:'لحم البقر ريندانغ', cat:'Lauk', emoji:'🥩', price:65000, desc:'Rendang empuk bumbu rempah khas Minang', badge:'🔥 Pedas' },
+  { id:4, name:'Rawon Daging', nameAr:'حساء رواون', cat:'Soto', emoji:'🍜', price:42000, desc:'Kuah hitam kluwek khas Surabaya, daging empuk', badge:null },
+  { id:5, name:'Gado-Gado', nameAr:'سلطة غادو غادو', cat:'Sayur', emoji:'🥗', price:30000, desc:'Sayuran segar dengan saus kacang & lontong', badge:'Sehat' },
+  { id:6, name:'Ayam Bakar Madu', nameAr:'دجاج مشوي بالعسل', cat:'Lauk', emoji:'🍗', price:55000, desc:'Ayam kampung bakar oles madu & kecap manis', badge:'Baru' },
+  { id:7, name:'Lontong Sayur', nameAr:'لونتونغ بالخضروات', cat:'Nasi', emoji:'🫙', price:28000, desc:'Lontong dengan sayur labu & santan gurih', badge:null },
+  { id:8, name:'Mie Goreng Jawa', nameAr:'مكرونة مقلية جاوية', cat:'Mie', emoji:'🍝', price:35000, desc:'Mie kuning goreng khas Jawa, bumbu merah', badge:null },
+  { id:9, name:'Es Teh Manis', nameAr:'شاي بارد محلى', cat:'Minuman', emoji:'🧋', price:12000, desc:'Teh manis dingin segar', badge:null },
+  { id:10, name:'Es Jeruk', nameAr:'عصير برتقال بارد', cat:'Minuman', emoji:'🍊', price:15000, desc:'Jeruk peras segar dengan es', badge:null },
+  { id:11, name:'Air Mineral', nameAr:'ماء معدني', cat:'Minuman', emoji:'💧', price:8000, desc:'Botol 600ml', badge:null },
+  { id:12, name:'Tempe Bacem', nameAr:'تيمبي مطهو', cat:'Lauk', emoji:'🟫', price:18000, desc:'Tempe manis kecap, empuk & gurih', badge:null },
+];
+
+const categories = ['Semua', ...new Set(menuData.map(m => m.cat))];
+let activeCategory = 'Semua';
+let cart = [];
+let orderCounter = parseInt(localStorage.getItem('srOrderCount') || '0');
+
+// ─── INIT ───
+function init() {
+  renderCats();
+  renderMenu();
+}
+
+function renderCats() {
+  const tabs = document.getElementById('catTabs');
+  tabs.innerHTML = categories.map(c => `
+    <button class="cat-btn${c === activeCategory ? ' active' : ''}" onclick="setCategory('${c}')">
+      ${getCatIcon(c)} ${c}
+    </button>
+  `).join('');
+}
+
+function getCatIcon(cat) {
+  const icons = { 'Semua':'🍽️','Nasi':'🍚','Soto':'🍲','Lauk':'🥩','Sayur':'🥗','Mie':'🍜','Minuman':'🥤' };
+  return icons[cat] || '🍴';
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderCats();
+  renderMenu();
+  document.getElementById('sectionTitle').innerHTML = `${getCatIcon(cat)} ${cat === 'Semua' ? 'Semua Menu' : 'Menu ' + cat}`;
+}
+
+function filterMenu() {
+  renderMenu();
+}
+
+function renderMenu() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const items = menuData.filter(m => {
+    const matchCat = activeCategory === 'Semua' || m.cat === activeCategory;
+    const matchQ = !q || m.name.toLowerCase().includes(q) || m.nameAr.includes(q);
+    return matchCat && matchQ;
+  });
+
+  const grid = document.getElementById('menuGrid');
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><span>🔍</span>Menu tidak ditemukan</div>`;
+    return;
+  }
+
+  grid.innerHTML = items.map(m => {
+    const inCart = cart.find(c => c.id === m.id);
+    const qty = inCart ? inCart.qty : 0;
+    return `
+      <div class="menu-card">
+        <div class="menu-img">
+          <span>${m.emoji}</span>
+          ${m.badge ? `<span class="menu-badge">${m.badge}</span>` : ''}
+        </div>
+        <div class="menu-info">
+          <div class="menu-name">${m.name}</div>
+          <div class="menu-name-ar">${m.nameAr}</div>
+          <div class="menu-desc">${m.desc}</div>
+          <div class="menu-footer">
+            <span class="menu-price">${formatRp(m.price)}</span>
+            ${qty === 0
+              ? `<button class="add-btn" onclick="addToCart(${m.id})">+</button>`
+              : `<div class="qty-ctrl">
+                  <button onclick="changeQty(${m.id},-1)">−</button>
+                  <span class="qty-num">${qty}</span>
+                  <button onclick="changeQty(${m.id},1)">+</button>
+                </div>`
+            }
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ─── CART LOGIC ───
+function addToCart(id) {
+  const item = menuData.find(m => m.id === id);
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty++;
+  else cart.push({ ...item, qty: 1 });
+  updateCartBar();
+  renderMenu();
+  showToast(`🛒 ${item.name} ditambah!`);
+}
+
+function changeQty(id, delta) {
+  const idx = cart.findIndex(c => c.id === id);
+  if (idx < 0) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartBar();
+  renderMenu();
+}
+
+function updateCartBar() {
+  const bar = document.getElementById('cartBar');
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cartBadge').textContent = formatRp(total);
+  document.getElementById('cartLabel').textContent = `${count} item · Lihat Pesanan`;
+  bar.classList.toggle('visible', cart.length > 0);
+}
+
+function openCart() {
+  const modal = document.getElementById('cartModal');
+  modal.classList.add('open');
+  const table = document.getElementById('tableInput').value.trim();
+  document.getElementById('cartCustomer').textContent = `Meja: ${table || '(belum diisi)'}`;
+
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById('cartTotal').textContent = formatRp(total);
+
+  document.getElementById('cartItems').innerHTML = cart.length
+    ? cart.map(c => `
+        <div class="cart-item-row">
+          <span class="cart-item-emoji">${c.emoji}</span>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${c.name}</div>
+            <div class="cart-item-price">${formatRp(c.price)} × ${c.qty} = ${formatRp(c.price * c.qty)}</div>
+          </div>
+          <div class="cart-item-qty">
+            <button onclick="changeQty(${c.id},-1);openCart()">−</button>
+            <span style="font-weight:800;font-family:'Baloo 2',cursive;color:var(--green-deep)">${c.qty}</span>
+            <button onclick="changeQty(${c.id},1);openCart()">+</button>
+          </div>
+        </div>`)
+      .join('')
+    : `<div class="empty-state"><span>🛒</span>Keranjang kosong</div>`;
+}
+
+function closeCart(e) {
+  if (e && e.target !== document.getElementById('cartModal')) return;
+  document.getElementById('cartModal').classList.remove('open');
+}
+
+function submitOrder() {
+  const table = document.getElementById('tableInput').value.trim();
+  if (!table) { showToast('⚠️ Isi nomor / nama meja dulu ya!'); return; }
+  if (!cart.length) { showToast('🛒 Keranjang masih kosong!'); return; }
+
+  orderCounter++;
+  localStorage.setItem('srOrderCount', orderCounter);
+
+  const order = {
+    id: orderCounter,
+    orderNum: `SR-${String(orderCounter).padStart(4,'0')}`,
+    table,
+    items: [...cart],
+    note: document.getElementById('orderNote').value,
+    total: cart.reduce((s, c) => s + c.price * c.qty, 0),
+    time: new Date().toLocaleString('id-ID'),
+    status: 'Baru',
+  };
+
+  // Save to localStorage (dashboard reads this)
+  const orders = JSON.parse(localStorage.getItem('srOrders') || '[]');
+  orders.unshift(order);
+  localStorage.setItem('srOrders', JSON.stringify(orders));
+
+  showReceipt(order);
+  document.getElementById('cartModal').classList.remove('open');
+  cart = [];
+  document.getElementById('orderNote').value = '';
+  updateCartBar();
+  renderMenu();
+}
+
+// ─── RECEIPT ───
+function showReceipt(order) {
+  const body = document.getElementById('receiptBody');
+  body.innerHTML = `
+    <div class="receipt-order-num">
+      <span>NOMOR PESANAN / رقم الطلب</span>
+      <span>${order.orderNum}</span>
+    </div>
+    <div style="font-size:12px;color:#888;margin-bottom:8px;">
+      🪑 ${order.table} &nbsp;|&nbsp; 🕐 ${order.time}
+    </div>
+    <hr class="receipt-divider" />
+    ${order.items.map(i => `
+      <div class="receipt-row">
+        <span>${i.emoji} ${i.name} ×${i.qty}</span>
+        <span>${formatRp(i.price * i.qty)}</span>
+      </div>`).join('')}
+    <hr class="receipt-divider" />
+    <div class="receipt-row total">
+      <span>TOTAL</span>
+      <span>${formatRp(order.total)}</span>
+    </div>
+    ${order.note ? `<div style="margin-top:8px;font-size:12px;color:#888;">📝 ${order.note}</div>` : ''}
+    <div class="receipt-qr">📱</div>
+    <div class="receipt-thank">Terima kasih! شكراً جزيلاً 🌿<br><span style="font-size:11px;font-family:'Nunito',sans-serif;color:#aaa">Surabaya Resto Cairo</span></div>
+    <div class="receipt-sign">
+      Tanda tangan kasir / توقيع الكاشير
+      <strong>__________________</strong>
+    </div>
+  `;
+  document.getElementById('receiptModal').classList.add('open');
+}
+
+function printReceipt() { window.print(); }
+
+function closeReceipt() {
+  document.getElementById('receiptModal').classList.remove('open');
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ─── UTILS ───
+function formatRp(n) {
+  return 'Rp ' + n.toLocaleString('id-ID');
+}
+
+init();
+</script>
+</body>
+</html>
